@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bicycle Registration Form</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../assets/color-converter.js" defer></script>
+    <script src="../app.js" defer></script>
+  </head>
+  <body>
+    <div class="decor"></div>
+    <div class="form-area">
+  <form id="regForm" class="panel" action="https://httpbin.org/post" method="post" novalidate>
+        <h2 class="panel-title">Registration</h2>
+
+        <!-- pictures moved to bottom (placeholder removed here) -->
+
+        <label class="field"><span class="field-label">DATE OF COLLECTION:</span><input type="date" name="date_of_collection"></label>
+        <label class="field"><span class="field-label">LOCATION:</span><input type="text" name="location" placeholder="City, neighborhood or address"></label>
+        <label class="field"><span class="field-label">BRAND:</span><input type="text" name="brand" placeholder="Brand or manufacturer"></label>
+        <label class="field"><span class="field-label">TYPE:</span>
+          <select name="type">
+            <option value="">Select type</option>
+            <option>MTB</option>
+            <option>City</option>
+            <option>Road</option>
+            <option>Children</option>
+            <option>Electric</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="field"><span class="field-label">WHEEL SIZE:</span>
+          <select name="wheel_size">
+            <option value="">Select wheel size</option>
+            <option>12"</option>
+            <option>16"</option>
+            <option>20"</option>
+            <option>24"</option>
+            <option>26"</option>
+            <option>27.5"</option>
+            <option>28"</option>
+            <option>29"</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="field"><span class="field-label">RATING (condition):</span>
+          <select name="rating">
+            <option value="">Select rating</option>
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Poor</option>
+          </select>
+        </label>
+        <!-- destiny removed -->
+        <label class="field"><span class="field-label">PARTS TO BE REPLACED (if any):</span>
+          <textarea name="parts_to_replace" placeholder="List parts or leave blank" rows="3"></textarea>
+        </label>
+
+        <label class="field"><span class="field-label">COLOR (frame):</span>
+          <input type="color" name="color" value="#ffffff">
+        </label>
+
+        <!-- pictures moved to top -->
+
+        <!-- pictures input and preview placed at the bottom -->
+        <label class="field" style="grid-column:1 / -1"><span class="field-label">PICTURES:</span>
+          <input id="picturesInput" type="file" name="pictures" accept="image/*" multiple>
+        </label>
+
+        <!-- preview area for selected images -->
+        <div id="preview" class="field" style="grid-column:1 / -1;display:flex;gap:8px;flex-wrap:wrap"></div>
+
+        <div class="buttons">
+          <button type="submit" class="btn btn-primary">SUBMIT</button>
+          <button type="reset" class="btn btn-secondary">RESET</button>
+        </div>
+      </form>
+    </div>
+
+
+  </body>
+</html>
