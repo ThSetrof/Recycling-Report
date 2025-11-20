@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Submissions — Recycling Report</title>
     <link rel="stylesheet" href="assets/styles.css">
+    <style>
+      html, body { height: 100%; overflow: hidden; }
+    </style>
   </head>
   <body>
     <div class="decor"></div>
@@ -22,47 +25,6 @@
       </section>
     </div>
 
-    <script>
-      const key = 'recycling:submissions';
-      function load(){
-        const raw = localStorage.getItem(key);
-        let arr = [];
-        try{ arr = raw ? JSON.parse(raw) : []; }catch(e){ arr = []; }
-  const list = document.getElementById('submissions');
-        const empty = document.getElementById('empty');
-        list.innerHTML = '';
-        if(!arr.length){ empty.style.display='block'; return; }
-        empty.style.display='none';
-        arr.forEach((s,idx)=>{
-          const li = document.createElement('li');
-          li.style.background='rgba(0,0,0,0.16)';
-          li.style.padding='10px';
-          li.style.borderRadius='6px';
-          const parts = s.parts_to_replace ? `<div style="font-size:12px;color:rgba(255,255,255,0.8);margin-top:6px">Parts to replace: ${s.parts_to_replace}</div>` : '';
-          const colorSwatch = s.color ? `<div style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;vertical-align:middle"><div style="width:28px;height:18px;border-radius:3px;border:1px solid rgba(255,255,255,0.12);background:${s.color}"></div><div style="font-size:12px;color:rgba(255,255,255,0.85)">${s.color_name||''}</div></div>` : '';
-          let picsHtml = '';
-          if(Array.isArray(s.pictures) && s.pictures.length){
-            picsHtml = `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${s.pictures.map(p=>`<img src="${p}" style="width:96px;height:64px;object-fit:cover;border-radius:4px;border:1px solid rgba(255,255,255,0.08)">`).join('')}</div>`;
-          }
-          li.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div>
-                <strong>${s.brand || '—'}</strong> • ${s.type || '—'} • ${s.wheel_size || '—'} • ${s.rating || '—'} ${colorSwatch}
-                <div style="font-size:13px;color:rgba(255,255,255,0.8);margin-top:6px">${s.location || '—'} • ${s.date_of_collection || '—'}</div>
-              </div>
-            </div>
-            ${parts}
-          `;
-          const del = document.createElement('button');
-          del.textContent='Delete';
-          del.className='btn btn-secondary';
-          del.style.marginLeft='12px';
-          del.onclick = ()=>{ arr.splice(idx,1); localStorage.setItem(key, JSON.stringify(arr)); load(); };
-          li.appendChild(del);
-          list.appendChild(li);
-        })
-      }
-      window.addEventListener('load', load);
-    </script>
+
   </body>
 </html>
